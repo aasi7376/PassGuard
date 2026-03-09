@@ -1,0 +1,556 @@
+/* ═══════════════════════════════════════════════════════════
+   PASSGUARD — THEME: DEEP SPACE PURPLE & GOLD
+   A cosmic deep space aesthetic with royal purple,
+   molten gold accents, and dark grey backgrounds.
+   Designed by: Asiya S
+═══════════════════════════════════════════════════════════ */
+
+/* ── Override Root Variables ──────────────────────────────── */
+:root {
+  /* Core Background */
+  --bg:              #111113;
+  --surface:         #18181c;
+  --surface-2:       #1e1e24;
+  --border:          #2a2a35;
+  --border-2:        #35354a;
+
+  /* Text */
+  --text:            #e8e0ff;
+  --text-2:          #a099c8;
+  --muted:           #555070;
+
+  /* Primary Accent — Royal Purple */
+  --accent:          #b66dff;
+  --accent-dim:      rgba(182, 109, 255, 0.12);
+
+  /* Secondary Accent — Molten Gold */
+  --accent-2:        #ffd700;
+  --accent-2-dim:    rgba(255, 215, 0, 0.12);
+
+  /* Tertiary Accent — Nebula Pink */
+  --accent-3:        #ff6ef7;
+  --accent-3-dim:    rgba(255, 110, 247, 0.1);
+
+  /* Strength Colors */
+  --weak:            #ff4466;
+  --medium:          #ffd700;
+  --strong:          #a0ff6e;
+
+  /* Glow Colors */
+  --weak-glow:       rgba(255, 68, 102, 0.4);
+  --medium-glow:     rgba(255, 215, 0, 0.4);
+  --strong-glow:     rgba(160, 255, 110, 0.4);
+  --accent-glow:     rgba(182, 109, 255, 0.35);
+  --accent-2-glow:   rgba(255, 215, 0, 0.35);
+}
+
+/* ── Body Override ────────────────────────────────────────── */
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(
+      ellipse 80% 50% at 15% 10%,
+      rgba(182, 109, 255, 0.05) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 85% 90%,
+      rgba(255, 215, 0, 0.04) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 40% 60% at 50% 50%,
+      rgba(255, 110, 247, 0.02) 0%,
+      transparent 70%
+    );
+}
+
+/* ── Grid Override ────────────────────────────────────────── */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(182, 109, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(182, 109, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-glow-1 {
+  background: radial-gradient(
+    ellipse,
+    rgba(182, 109, 255, 0.08) 0%,
+    transparent 70%
+  );
+}
+
+.bg-glow-2 {
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 215, 0, 0.05) 0%,
+    transparent 70%
+  );
+}
+
+/* ── Logo Badge Override ──────────────────────────────────── */
+.logo-badge {
+  background: rgba(182, 109, 255, 0.07);
+  border-color: rgba(182, 109, 255, 0.25);
+  color: var(--accent);
+  box-shadow: 0 0 20px rgba(182, 109, 255, 0.08);
+}
+
+.logo-dot {
+  background: var(--accent-2);
+  box-shadow:
+    0 0 6px var(--accent-2),
+    0 0 14px rgba(255, 215, 0, 0.4);
+}
+
+/* ── Heading Override ─────────────────────────────────────── */
+.heading {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #e8e0ff 40%,
+    #b66dff 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(182, 109, 255, 0.3));
+}
+
+.heading-accent {
+  background: linear-gradient(
+    135deg,
+    #ffd700 0%,
+    #ffaa00 40%,
+    #ff6ef7 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
+}
+
+/* ── Card Override ────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow:
+    0 0 0 1px rgba(182, 109, 255, 0.06),
+    0 24px 64px rgba(0, 0, 0, 0.7),
+    0 0 80px rgba(182, 109, 255, 0.04),
+    inset 0 1px 0 rgba(182, 109, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Purple to gold top border */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #b66dff 25%,
+    #ffd700 50%,
+    #ff6ef7 75%,
+    transparent 100%
+  );
+  opacity: 0.9;
+  z-index: 1;
+}
+
+/* Deep space corner glow */
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  right: -80px;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(
+    circle,
+    rgba(182, 109, 255, 0.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ── Card Topbar Override ─────────────────────────────────── */
+.card-topbar {
+  background: rgba(0, 0, 0, 0.4);
+  border-bottom-color: var(--border);
+}
+
+.topbar-title {
+  color: rgba(182, 109, 255, 0.4);
+  letter-spacing: 0.12em;
+}
+
+.topbar-dot.red    { background: #ff4466; box-shadow: 0 0 6px #ff4466; }
+.topbar-dot.yellow { background: #ffd700; box-shadow: 0 0 6px #ffd700; }
+.topbar-dot.green  { background: #a0ff6e; box-shadow: 0 0 6px #a0ff6e; }
+
+/* ── Input Override ───────────────────────────────────────── */
+.password-input {
+  background: rgba(0, 0, 0, 0.5);
+  border-color: var(--border-2);
+  color: #fff;
+  caret-color: var(--accent-2);
+}
+
+.password-input::placeholder {
+  color: var(--muted);
+}
+
+.password-input:focus {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 2px rgba(182, 109, 255, 0.12),
+    0 0 30px rgba(182, 109, 255, 0.07);
+}
+
+.icon-btn {
+  background: rgba(182, 109, 255, 0.07);
+  border-color: rgba(182, 109, 255, 0.2);
+  color: var(--accent);
+}
+
+.icon-btn:hover {
+  background: rgba(182, 109, 255, 0.18);
+  box-shadow: 0 0 12px rgba(182, 109, 255, 0.25);
+}
+
+/* ── Strength Bar Override ────────────────────────────────── */
+.strength-bar-track {
+  background: rgba(182, 109, 255, 0.05);
+  border: 1px solid var(--border);
+  height: 8px;
+  border-radius: 4px;
+}
+
+/* ── Score Ring Override ──────────────────────────────────── */
+.score-ring-bg {
+  stroke: rgba(182, 109, 255, 0.07);
+}
+
+.score-ring::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(182, 109, 255, 0.06) 0%,
+    transparent 70%
+  );
+}
+
+.score-number {
+  font-family: var(--font-mono);
+  text-shadow: 0 0 20px currentColor;
+}
+
+.score-out-of {
+  color: var(--muted);
+}
+
+/* ── Summary Box Override ─────────────────────────────────── */
+.summary-box {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: var(--border-2);
+  color: var(--text-2);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.summary-box.strong {
+  border-color: rgba(160, 255, 110, 0.3);
+  background: rgba(160, 255, 110, 0.04);
+  color: var(--text);
+}
+
+.summary-box.medium {
+  border-color: rgba(255, 215, 0, 0.3);
+  background: rgba(255, 215, 0, 0.04);
+  color: var(--text);
+}
+
+.summary-box.weak {
+  border-color: rgba(255, 68, 102, 0.3);
+  background: rgba(255, 68, 102, 0.04);
+  color: var(--text);
+}
+
+/* ── Section Title Override ───────────────────────────────── */
+.section-title {
+  color: rgba(182, 109, 255, 0.5);
+}
+
+.section-title::after {
+  background: linear-gradient(
+    90deg,
+    rgba(182, 109, 255, 0.2),
+    transparent
+  );
+}
+
+.section-label {
+  color: rgba(182, 109, 255, 0.45);
+}
+
+/* ── Analysis Grid Override ───────────────────────────────── */
+.analysis-item {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: var(--border);
+}
+
+.analysis-item:hover {
+  border-color: rgba(182, 109, 255, 0.25);
+  background: rgba(182, 109, 255, 0.04);
+}
+
+.analysis-item.pass {
+  border-color: rgba(160, 255, 110, 0.3);
+  background: rgba(160, 255, 110, 0.04);
+}
+
+.analysis-item.fail {
+  border-color: rgba(255, 68, 102, 0.2);
+  background: rgba(255, 68, 102, 0.03);
+}
+
+.analysis-item.pass .check-icon {
+  background: rgba(160, 255, 110, 0.15);
+  border-color: var(--strong);
+  color: var(--strong);
+  box-shadow: 0 0 8px rgba(160, 255, 110, 0.3);
+}
+
+.analysis-item.fail .check-icon {
+  background: rgba(255, 68, 102, 0.1);
+  border-color: rgba(255, 68, 102, 0.5);
+  color: var(--weak);
+}
+
+/* ── Entropy Override ─────────────────────────────────────── */
+.entropy-row {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: var(--border-2);
+}
+
+.entropy-value {
+  color: var(--accent-2);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+.entropy-divider {
+  background: var(--border-2);
+}
+
+/* ── Hash Box Override ────────────────────────────────────── */
+.hash-box {
+  background: rgba(0, 0, 0, 0.6);
+  border-color: var(--border-2);
+}
+
+.hash-value {
+  background: linear-gradient(
+    90deg,
+    rgba(182, 109, 255, 0.8) 0%,
+    rgba(255, 215, 0, 0.9)   35%,
+    rgba(255, 110, 247, 0.8) 65%,
+    rgba(182, 109, 255, 0.8) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── Breach Row Override ──────────────────────────────────── */
+.breach-row {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: var(--border-2);
+}
+
+.breach-indicator {
+  background: var(--muted);
+}
+
+.breach-indicator.safe {
+  background: var(--strong);
+  box-shadow:
+    0 0 8px var(--strong),
+    0 0 16px rgba(160, 255, 110, 0.3);
+}
+
+.breach-indicator.risky {
+  background: var(--weak);
+  box-shadow:
+    0 0 8px var(--weak),
+    0 0 16px rgba(255, 68, 102, 0.4);
+}
+
+/* ── Suggestions Override ─────────────────────────────────── */
+.suggestion-item {
+  background: rgba(255, 215, 0, 0.04);
+  border-color: rgba(255, 215, 0, 0.15);
+}
+
+.suggestion-item:hover {
+  background: rgba(255, 215, 0, 0.07);
+  border-color: rgba(255, 215, 0, 0.28);
+}
+
+.suggestion-arrow {
+  color: var(--accent-2);
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+
+/* ── Generator Override ───────────────────────────────────── */
+.generator-section {
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid var(--border);
+}
+
+#gen-length-slider {
+  background: var(--border-2);
+}
+
+#gen-length-slider::-webkit-slider-thumb {
+  background: var(--accent-2);
+  box-shadow:
+    0 0 8px var(--accent-2),
+    0 0 16px rgba(255, 215, 0, 0.3);
+}
+
+.gen-length-val {
+  color: var(--accent-2);
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+.gen-option {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: var(--border-2);
+  color: var(--text-2);
+}
+
+.gen-option:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 10px rgba(182, 109, 255, 0.15);
+}
+
+.btn-generate {
+  background: rgba(182, 109, 255, 0.1);
+  border-color: rgba(182, 109, 255, 0.35);
+  color: var(--accent);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-generate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(182, 109, 255, 0.15) 0%,
+    rgba(255, 215, 0, 0.08)   50%,
+    rgba(255, 110, 247, 0.12) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-generate:hover::before {
+  opacity: 1;
+}
+
+.btn-generate:hover {
+  box-shadow:
+    0 0 20px rgba(182, 109, 255, 0.3),
+    0 0 40px rgba(182, 109, 255, 0.1);
+  border-color: var(--accent);
+}
+
+.gen-output {
+  background: rgba(0, 0, 0, 0.5);
+  border-color: rgba(182, 109, 255, 0.2);
+  color: var(--accent-2);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.25);
+}
+
+.btn-action {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: var(--border-2);
+  color: var(--text-2);
+}
+
+.btn-action:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 12px rgba(182, 109, 255, 0.2);
+  background: rgba(182, 109, 255, 0.06);
+}
+
+/* ── Pattern Warning Override ─────────────────────────────── */
+.pattern-warning {
+  background: rgba(255, 215, 0, 0.04);
+  border-color: rgba(255, 215, 0, 0.15);
+}
+
+/* ── Scrollbar Override ───────────────────────────────────── */
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(182, 109, 255, 0.35);
+}
+
+/* ── Selection Override ───────────────────────────────────── */
+::selection {
+  background: rgba(182, 109, 255, 0.25);
+  color: #fff;
+}
+
+/* ── Author Tag Override ──────────────────────────────────── */
+.author-tag {
+  color: rgba(182, 109, 255, 0.35);
+}
+
+.author-tag span {
+  color: var(--accent-2);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+/* ── Footer Override ──────────────────────────────────────── */
+.footer {
+  color: rgba(182, 109, 255, 0.25);
+}
+
+/* ── Input Meta Override ──────────────────────────────────── */
+.input-meta {
+  color: rgba(182, 109, 255, 0.35);
+}
+
+/* ── Hash Note Override ───────────────────────────────────── */
+.hash-note {
+  color: rgba(255, 215, 0, 0.25);
+}
+
+/* ── Strength Badge Override ──────────────────────────────── */
+.strength-badge {
+  letter-spacing: 0.2em;
+}

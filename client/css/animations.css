@@ -1,0 +1,276 @@
+/* ── Keyframe Animations ──────────────────────────────────── */
+
+/* Pulse dot in logo badge */
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+/* Badge pulse for strong passwords */
+@keyframes badge-pulse {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: none;
+  }
+  50% {
+    opacity: 0.8;
+    text-shadow: 0 0 12px var(--strong);
+  }
+}
+
+/* Breach indicator blink */
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px var(--weak-glow);
+  }
+  50% {
+    opacity: 0.5;
+    box-shadow: 0 0 16px var(--weak-glow);
+  }
+}
+
+/* Fade and slide in for suggestions */
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade in */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Slide up */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide in from left */
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Scale in */
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Glow pulse for accent elements */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(0, 229, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.6);
+  }
+}
+
+/* Shimmer effect for hash display */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Score ring spin on load */
+@keyframes ring-spin {
+  from {
+    stroke-dashoffset: 283;
+  }
+}
+
+/* Number count up */
+@keyframes count-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card entrance */
+@keyframes card-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header entrance */
+@keyframes header-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Typing cursor blink */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Scan line effect */
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* ── Animation Utility Classes ────────────────────────────── */
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease both;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease both;
+}
+
+.animate-slide-left {
+  animation: slide-in-left 0.4s ease both;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s ease both;
+}
+
+.animate-card-entrance {
+  animation: card-entrance 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ── Page Load Animations ─────────────────────────────────── */
+
+.header {
+  animation: header-entrance 0.6s ease both;
+}
+
+.card {
+  animation: card-entrance 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
+}
+
+.footer {
+  animation: fade-in 0.8s ease 0.3s both;
+}
+
+/* ── Staggered Section Animations ────────────────────────── */
+
+.section:nth-child(1) { animation: fade-in 0.4s ease 0.2s both; }
+.section:nth-child(2) { animation: fade-in 0.4s ease 0.3s both; }
+.section:nth-child(3) { animation: fade-in 0.4s ease 0.4s both; }
+.section:nth-child(4) { animation: fade-in 0.4s ease 0.5s both; }
+.section:nth-child(5) { animation: fade-in 0.4s ease 0.6s both; }
+.section:nth-child(6) { animation: fade-in 0.4s ease 0.7s both; }
+.section:nth-child(7) { animation: fade-in 0.4s ease 0.8s both; }
+.section:nth-child(8) { animation: fade-in 0.4s ease 0.9s both; }
+
+/* ── Hover Micro-interactions ─────────────────────────────── */
+
+.analysis-item {
+  transition:
+    border-color var(--transition-normal),
+    background var(--transition-normal),
+    transform var(--transition-fast);
+}
+
+.analysis-item:hover {
+  transform: translateX(2px);
+}
+
+.breach-row {
+  transition:
+    border-color var(--transition-normal),
+    background var(--transition-normal);
+}
+
+.hash-box {
+  transition:
+    border-color var(--transition-normal),
+    color var(--transition-normal);
+}
+
+/* ── Shimmer on hash value ────────────────────────────────── */
+.hash-value {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 229, 255, 0.4) 0%,
+    rgba(0, 229, 255, 0.8) 40%,
+    rgba(0, 229, 255, 0.4) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ── Reduced Motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

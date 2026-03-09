@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PassGuard — Professional Password Strength Analyzer & Cybersecurity Validation Tool" />
+  <meta name="author" content="Asiya S" />
+  <title>PassGuard — Password Strength Analyzer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body>
+
+  <!-- Background Effects -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- Main Wrapper -->
+  <div class="wrapper">
+
+    <!-- ── Header ────────────────────────────────────────── -->
+    <header class="header">
+      <div class="logo-badge">
+        <span class="logo-dot"></span>
+        PassGuard · Cybersecurity Tool · v1.0
+      </div>
+      <h1 class="heading">
+        Password <span class="heading-accent">Strength</span> Analyzer
+      </h1>
+      <p class="subtitle">
+        Real-time cryptographic validation, entropy analysis & breach detection
+      </p>
+      <p class="author-tag">Developed by <span>Asiya S</span></p>
+    </header>
+
+    <!-- ── Main Card ──────────────────────────────────────── -->
+    <main class="card">
+
+      <!-- Top Bar -->
+      <div class="card-topbar">
+        <span class="topbar-dot red"></span>
+        <span class="topbar-dot yellow"></span>
+        <span class="topbar-dot green"></span>
+        <span class="topbar-title">password_analyzer.exe</span>
+      </div>
+
+      <!-- ── Input Section ─────────────────────────────── -->
+      <section class="section">
+        <label class="section-label" for="password-input">
+          // INPUT PASSWORD
+        </label>
+        <div class="input-wrapper">
+          <input
+            type="password"
+            id="password-input"
+            class="password-input"
+            placeholder="Enter your password…"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="128"
+          />
+          <div class="input-actions">
+            <button class="icon-btn" id="toggle-vis" title="Toggle visibility">
+              <span id="eye-icon">👁</span>
+            </button>
+            <button class="icon-btn" id="clear-btn" title="Clear input">
+              ✕
+            </button>
+          </div>
+        </div>
+        <div class="input-meta">
+          <span id="char-count">0 / 128 characters</span>
+          <span id="input-status"></span>
+        </div>
+      </section>
+
+      <!-- ── Strength Meter ────────────────────────────── -->
+      <section class="section">
+        <div class="strength-header">
+          <span class="section-label">// STRENGTH LEVEL</span>
+          <span class="strength-badge" id="strength-badge">—</span>
+        </div>
+        <div class="strength-bar-track">
+          <div class="strength-bar-fill" id="strength-bar"></div>
+        </div>
+      </section>
+
+      <!-- ── Score Ring + Summary ──────────────────────── -->
+      <section class="section score-section">
+        <div class="score-ring-container">
+          <div class="score-ring">
+            <svg width="110" height="110" viewBox="0 0 110 110">
+              <circle class="score-ring-bg" cx="55" cy="55" r="45"/>
+              <circle
+                class="score-ring-fill"
+                id="score-ring-fill"
+                cx="55" cy="55" r="45"
+              />
+            </svg>
+            <div class="score-center">
+              <div class="score-number" id="score-num">0</div>
+              <div class="score-out-of">/ 100</div>
+            </div>
+          </div>
+        </div>
+        <div class="summary-box" id="summary-box">
+          Enter a password to begin analysis…
+        </div>
+      </section>
+
+      <!-- ── Complexity Analysis Grid ─────────────────── -->
+      <section class="section">
+        <div class="section-title">// COMPLEXITY ANALYSIS</div>
+        <div class="analysis-grid">
+          <div class="analysis-item" id="check-len">
+            <div class="check-icon">○</div>
+            <div class="analysis-text">Length ≥ 8 chars</div>
+          </div>
+          <div class="analysis-item" id="check-upper">
+            <div class="check-icon">○</div>
+            <div class="analysis-text">Uppercase letter</div>
+          </div>
+          <div class="analysis-item" id="check-lower">
+            <div class="check-icon">○</div>
+            <div class="analysis-text">Lowercase letter</div>
+          </div>
+          <div class="analysis-item" id="check-num">
+            <div class="check-icon">○</div>
+            <div class="analysis-text">Number (0–9)</div>
+          </div>
+          <div class="analysis-item" id="check-special">
+            <div class="check-icon">○</div>
+            <div class="analysis-text">Special character</div>
+          </div>
+          <div class="analysis-item" id="check-long">
+            <div class="check-icon">○</div>
+            <div class="analysis-text">Length ≥ 16 chars</div>
+          </div>
+          <div class="analysis-item" id="check-no-repeat">
+            <div class="check-icon">○</div>
+            <div class="analysis-text">No repeating chars</div>
+          </div>
+          <div class="analysis-item" id="check-no-seq">
+            <div class="check-icon">○</div>
+            <div class="analysis-text">No sequential chars</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Entropy Section ───────────────────────────── -->
+      <section class="section">
+        <div class="section-title">// ENTROPY & CRACK TIME</div>
+        <div class="entropy-row">
+          <div class="entropy-block">
+            <div class="entropy-label">Entropy</div>
+            <div class="entropy-value" id="entropy-val">— bits</div>
+          </div>
+          <div class="entropy-divider"></div>
+          <div class="entropy-block">
+            <div class="entropy-label">Est. Crack Time</div>
+            <div class="entropy-value" id="crack-time">—</div>
+          </div>
+          <div class="entropy-divider"></div>
+          <div class="entropy-block flex-2">
+            <div class="entropy-label">Analysis</div>
+            <div class="entropy-desc" id="entropy-desc">
+              Enter a password to calculate
+            </div>
+          </div>
+        </div>
+
+        <!-- Pattern Warnings -->
+        <div class="pattern-warnings" id="pattern-warnings"
+          style="display:none">
+        </div>
+      </section>
+
+      <!-- ── Hash Display ──────────────────────────────── -->
+      <section class="section">
+        <div class="section-title">// SHA-256 HASH (Simulated Secure Storage)</div>
+        <div class="hash-box" id="hash-display">
+          <span class="hash-placeholder">
+            Hash will appear here after password entry…
+          </span>
+        </div>
+        <div class="hash-note">
+          ⚠ Passwords are never stored. Hashing is demonstrated client-side only.
+        </div>
+      </section>
+
+      <!-- ── Breach Detection ──────────────────────────── -->
+      <section class="section">
+        <div class="section-title">// BREACH DATABASE CHECK</div>
+        <div class="breach-row">
+          <div class="breach-indicator" id="breach-dot"></div>
+          <div class="breach-text" id="breach-text">
+            Enter password to check against known leaks
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Suggestions ───────────────────────────────── -->
+      <section class="section" id="suggestions-section" style="display:none">
+        <div class="section-title">// SECURITY RECOMMENDATIONS</div>
+        <ul class="suggestion-list" id="suggestion-list"></ul>
+      </section>
+
+      <!-- ── Password Generator ────────────────────────── -->
+      <section class="section generator-section">
+        <div class="section-title">// STRONG PASSWORD GENERATOR</div>
+        <div class="gen-controls">
+          <div class="gen-length-control">
+            <span class="gen-label">Length:</span>
+            <input
+              type="range"
+              id="gen-length-slider"
+              min="12" max="64" value="20"
+            />
+            <span class="gen-length-val" id="gen-length-val">20</span>
+          </div>
+          <div class="gen-options">
+            <label class="gen-option">
+              <input type="checkbox" id="opt-uppercase" checked /> A–Z
+            </label>
+            <label class="gen-option">
+              <input type="checkbox" id="opt-lowercase" checked /> a–z
+            </label>
+            <label class="gen-option">
+              <input type="checkbox" id="opt-numbers" checked /> 0–9
+            </label>
+            <label class="gen-option">
+              <input type="checkbox" id="opt-special" checked /> !@#
+            </label>
+            <label class="gen-option">
+              <input type="checkbox" id="opt-ambiguous" /> No Ambiguous
+            </label>
+          </div>
+          <button class="btn-generate" id="gen-btn">⚡ Generate</button>
+        </div>
+        <div class="gen-output" id="gen-output">
+          <span class="gen-placeholder">
+            Click Generate to create a secure password
+          </span>
+        </div>
+        <div class="gen-actions" id="gen-actions" style="display:none">
+          <button class="btn-action" id="copy-gen">📋 Copy</button>
+          <button class="btn-action" id="use-password-btn">
+            ↑ Use This Password
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ── Footer ─────────────────────────────────────────── -->
+    <footer class="footer">
+      <p>PassGuard · Password Strength Analyzer · Developed by Asiya S</p>
+      <p>All analysis is performed client-side. No passwords are stored or transmitted.</p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+<script src="js/app.js"></script>
+</body>
+</html>
